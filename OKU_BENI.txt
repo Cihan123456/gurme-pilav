@@ -1,0 +1,7 @@
+GURME PİLAV V1.1 — Firebase canlı fiyat bağlantısı
+Onaylı 8 sayfa, 63 fiyat alanı ve iletişim bağlantıları korunmuştur.
+GitHub Pages üzerinde HTTPS ile yayınlayın. ZIP dosyasının içindeki dosyaları kök dizine yükleyin.
+admin.html adresini açın; Firebase Console’da oluşturduğunuz yönetici hesabıyla giriş yapın. İlk kurulumda 63 orijinal fiyatı kaydet ve yayınla düğmesiyle aktarın.
+Menü sayfası menu/prices belgesini dinler; bağlantı kesilirse fiyatları işletmeden teyit etme uyarısı görünür.
+Firebase Auth oturumu aynı tarayıcı ve alan adında kalıcıdır.
+Google Analytics henüz bağlı değildir. Canlı bağlantı ve gerçek cihaz testleri beklenmektedir.
