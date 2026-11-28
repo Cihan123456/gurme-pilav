@@ -5,7 +5,10 @@ function valid(v){return typeof v==='number'&&Number.isInteger(v)&&v>=0&&v<=9999
 function show(data){const values={...defaults};for(const id in defaults)if(valid(data?.[id]))values[id]=data[id];for(const s of D.slots){const el=overlay.get(s.id),v=values[s.id];el.hidden=v===s.value;el.textContent=v+' ₺';const sz=s.font/D.pages[s.page-1].width*100;el.style.setProperty('--f',sz*Math.min(1,(String(s.value).length+1.4)/(String(v).length+1.4)));}for(const p of D.pages){document.querySelector(`[data-page="${p.id}"]`).textContent=D.slots.filter(s=>s.page===p.id).map(s=>`${s.product}, ${s.portion}: ${values[s.id]} TL`).join('. ')} }
 show(defaults);
 if(location.protocol!=='file:'){
- const warning=document.createElement('div');warning.className='live-warning';warning.hidden=true;warning.setAttribute('role','status');warning.textContent='Canlı fiyat bağlantısı yok. Fiyatları işletmeden teyit ediniz.';document.body.append(warning);
- import('./firebase-live.js').then(({listenPrices})=>listenPrices((prices,fromCache)=>{if(prices)show(prices);else show(defaults);warning.hidden=!!prices&&!fromCache;},()=>{warning.hidden=false;})).catch(()=>{warning.hidden=false;});
+ // Müşteri ekranında teknik uyarı gösterilmez. Bağlantı ayrıntıları konsola yazılır.
+ import('./firebase-live.js').then(({listenPrices})=>listenPrices((prices,fromCache)=>{
+   if(prices)show(prices);
+   else if(!fromCache)console.info('Firebase fiyat belgesi henüz oluşturulmamış.');
+ },err=>console.warn('Canlı fiyat bağlantısı:',err))).catch(err=>console.warn('Firebase başlatılamadı:',err));
 }
 })();
