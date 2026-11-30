@@ -1,0 +1,24 @@
+{
+  "id": "./admin.html",
+  "name": "Gurme Pilav – Fiyat Yönetimi",
+  "short_name": "GP Fiyat",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "browser",
+  "theme_color": "#79241c",
+  "background_color": "#f7f1e6",
+  "icons": [
+    {
+      "src": "./assets/gp-admin-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/gp-admin-icon.jpg",
+      "sizes": "128x128",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
